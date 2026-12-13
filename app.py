@@ -5,7 +5,7 @@ import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from dotenv import load_dotenv
 load_dotenv(); TOKEN=os.environ['BOT_TOKEN']; URL=os.getenv('WEBAPP_URL',''); app=Flask(__name__); bot=telebot.TeleBot(TOKEN)
-CASES=['Кейс богача','Кейс на сдачу','Кейс удачи','Огненный кейс','Ледяной кейс','Кейс миллионера','Токсичный кейс','Ежедневный кейс']
+CASES=['Кейс на сдачу', 'Бродяга', 'Заначка', 'Новичок', 'Уличный стиль', 'Халявщик', 'Токсик', 'Песчаная буря', 'Ледяной шторм', 'Гром', 'Вулкан', 'Тёмная материя', 'Призрак', 'Чёрный волк', 'Самурай', 'Феникс', 'Анубис', 'Дракон', 'Киберпанк', 'Неоновый город', 'Геймер', 'Секретная лаборатория', 'Перчаточный', 'Ножевой', 'Кейс богача', 'Мафия', 'Золотой сейф', 'Миллионер', 'Император', 'StandLuck Exclusive']
 SKINS=['Sand','Forest','Ice','Neon','Inferno','Gold']; WEIGHTS=[40,25,20,10,4,1]
 def user():
  d=dict(parse_qsl(request.headers.get('X-Telegram-Data',''))); sig=d.pop('hash',''); key=hmac.new(b'WebAppData',TOKEN.encode(),hashlib.sha256).digest(); check='\n'.join(f'{k}={v}' for k,v in sorted(d.items()));
