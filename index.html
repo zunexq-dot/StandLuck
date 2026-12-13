@@ -23,6 +23,30 @@ border-radius:12px;
 background:#29292f;
 z-index:90;
 }
+
+dialog svg{
+background:radial-gradient(ellipse,#ffffff12,transparent 70%);
+padding:8px;
+}
+dialog button:active{
+transform:scale(.97);
+}
+nav button{
+transition:background .2s;
+}
+nav button:active{
+background:#d31932;
+}
+dialog{
+max-height:85vh;
+overflow-y:auto;
+scrollbar-width:thin;
+scrollbar-color:#a91d32 #19191e;
+}
+button:disabled{
+opacity:.55;
+cursor:wait;
+}
 </style><header><h1>STAND<span style="color:white">LUCK</span></h1><span class="coin">SL</span></header><p>Бесплатный симулятор · предметы без реальной стоимости</p><main id="main"></main><nav id="nav"><button onclick="page('cases')">Кейсы</button><button onclick="page('inventory')">Инвентарь</button><button onclick="page('profile')">Профиль</button></nav><dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close">✕</button></div><div id="window"><div id="track"></div></div><div id="result"></div><button id="open" style="width:100%">Открыть бесплатно</button><h3>Содержимое и шансы</h3><div id="odds" class="grid"></div></dialog><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let catalog=[],all={},busy=false,chosen=0,filter=-1,current='cases';const groups=['Бюджетные','Стихии','Легенды','Специальные','Элитные'];const headers={'X-Telegram-Data':tg?.initData||'','Content-Type':'application/json'};async function api(url,body){const r=await fetch(url,{headers,...(body?{method:'POST',body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка');return d}
 function weapon(x){const c=x.color||'#aaa';const shapes={AKR:'M8 34H36L45 24H98L108 30H153V37H99L87 48L93 65H77L65 45H53L48 59H37L40 40H8Z',M4:'M8 28H40V23H98V29H151V35H99L90 44V60H75L72 43H56L51 56H40V38H8Z',AWM:'M7 35H42L49 26H100V31H155V36H99L83 44L78 55H63L65 42H49L40 48H7Z M55 17H91V24H55Z','Desert Eagle':'M42 22H123V38H82L75 62H54L59 39H42Z',MP5:'M15 30H45V23H104V30H135V36H98L90 59H76L76 40H56L50 55H39L43 38H15Z',P90:'M22 24H108L123 32H143V39H110L97 56H45L22 42Z',Knife:'M12 39H52L65 30L150 18L123 42L65 49H12Z',Gloves:'M39 61L26 39L32 29L42 40L40 15L49 12L55 31L58 10L67 12L70 34L76 17L84 21L81 49L70 64Z M100 61L89 40L95 30L104 41L102 17L111 13L117 32L120 11L129 14L132 36L139 20L147 24L143 50L132 64Z'};return `<svg viewBox="0 0 160 80"><path d="${shapes[x.kind]||shapes.AKR}" fill="${c}" stroke="#ffffff90" stroke-width="1.5"/><path d="M48 34H95" stroke="#ffffff70" stroke-width="2"/></svg>`}
@@ -61,5 +85,15 @@ g.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.08);
 o.start();
 o.stop(audio.currentTime+0.08);
 }catch(e){}
+});
+</script>
+<script>
+document.querySelectorAll('nav button').forEach(b=>{
+b.addEventListener('click',()=>{
+document.querySelectorAll('nav button').forEach(x=>{
+x.style.outline='none';
+});
+b.style.outline='2px solid #d31932';
+});
 });
 </script></html>
