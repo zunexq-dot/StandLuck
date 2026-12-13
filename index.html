@@ -35,13 +35,39 @@ color:#ffcf32;
 .skinCard{background:#222228;border:2px solid;border-radius:14px;padding:30px 10px;text-align:center;font-weight:bold}
 .playerCard{background:#222228;padding:25px;border-radius:20px;text-align:center}
 .avatar{background:#ffcf32;color:#171717;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 15px}
-</style><h1>STANDLUCK <span class="coin">SL</span></h1><small>Бесплатный симулятор · предметы не имеют реальной стоимости</small><section id="casePage"><h2>Кейсы</h2><div id="cases"></div><h2 id="selected">Содержимое кейса</h2><div id="odds"></div><div id="roll">Выбери кейс</div><h3 id="result"></h3><button id="open" disabled>Открыть бесплатно</button></section>
+
+dialog{
+width:92%;
+max-width:450px;
+background:#19191f;
+color:white;
+border:1px solid #a92535;
+border-radius:22px;
+padding:20px;
+}
+dialog::backdrop{
+background:#000b;
+backdrop-filter:blur(6px);
+}
+#odds{
+background:#24242a;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+#selected{text-align:center}
+#open{
+background:linear-gradient(135deg,#ff3045,#b00020);
+padding:16px;
+font-size:17px;
+}
+</style><h1>STANDLUCK <span class="coin">SL</span></h1><small>Бесплатный симулятор · предметы не имеют реальной стоимости</small><section id="casePage"><h2>Кейсы</h2><div id="cases"></div><dialog id="caseModal"><button onclick="document.getElementById('caseModal').close()">✕ Закрыть</button><h2 id="selected">Содержимое кейса</h2><div id="odds"></div><div id="roll">Выбери кейс</div><h3 id="result"></h3><button id="open" disabled>Открыть бесплатно</button></dialog></section>
 <section id="inventoryPage" hidden>
 <h2>Инвентарь</h2><div id="inv"></div>
 </section>
 <section id="profilePage" hidden>
 <h2>Профиль</h2><div class="playerCard"><div class="avatar">SL</div><div id="player"></div><p id="stats">Предметов: 0</p></div>
-<p>StandLuck 2.3</p>
+<p>StandLuck 2.4</p>
 <p>Бесплатный симулятор</p>
 </section>
 <nav>
@@ -51,7 +77,7 @@ color:#ffcf32;
 </nav><script>const names=['Кейс на сдачу', 'Бродяга', 'Заначка', 'Новичок', 'Уличный стиль', 'Халявщик', 'Токсик', 'Песчаная буря', 'Ледяной шторм', 'Гром', 'Вулкан', 'Тёмная материя', 'Призрак', 'Чёрный волк', 'Самурай', 'Феникс', 'Анубис', 'Дракон', 'Киберпанк', 'Неоновый город', 'Геймер', 'Секретная лаборатория', 'Перчаточный', 'Ножевой', 'Кейс богача', 'Мафия', 'Золотой сейф', 'Миллионер', 'Император', 'StandLuck Exclusive'], colors=['#ffcc33','#8b9980','#a855f7','#f97316','#38bdf8','#facc15','#84cc16','#ec4899'], skins=['Sand','Forest','Ice','Neon','Inferno','Gold'], odds=[40,25,20,10,4,1];
 const symbols=['💰','🎒','🔒','⭐','🔥','🎁','☢️','🏜️','❄️','⚡','🌋','🌑','👻','🐺','⚔️','🦅','🏺','🐉','🤖','🌃','🎮','🧪','🧤','🔪','💎','♠️','🔐','💵','👑','🏆'];
 let chosen=-1;
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const headers={'X-Telegram-Data':tg?.initData||'','Content-Type':'application/json'};const el=id=>document.getElementById(id);names.forEach((n,i)=>{let a=document.createElement('article');a.innerHTML=`<svg viewBox="0 0 120 90"><path d="M15 30 L78 15 L108 32 L45 48 Z" fill="${colors[i%colors.length]}"/><path d="M15 30 L45 48 V78 L15 59 Z" fill="#443653"/><path d="M45 48 L108 32 V62 L45 78 Z" fill="${colors[i%colors.length]}" stroke="#eee"/><path d="M67 43 V73 M91 37 V67" stroke="#30263d" stroke-width="6"/><text x="70" y="60" font-size="23" text-anchor="middle">${symbols[i]}</text></svg><b>${n}</b><button>Смотреть</button>`;a.querySelector('button').onclick=()=>{chosen=i;el('selected').textContent=n;el('odds').innerHTML=skins.map((s,j)=>`<div style="color:${colors[j]}">◆ ${s} — ${odds[j]}%</div>`).join('');el('open').disabled=false;el('roll').textContent='Готово к открытию';};if(i%6===0){let h=document.createElement("h2");h.style.gridColumn="1/-1";h.textContent=["Бюджетные","Стихии","Легенды","Специальные","Элитные"][i/6];el("cases").append(h)}el("cases").append(a)});async function inventory(){let r=await fetch('/api/inventory',{headers});if(r.ok){let a=await r.json();
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const headers={'X-Telegram-Data':tg?.initData||'','Content-Type':'application/json'};const el=id=>document.getElementById(id);names.forEach((n,i)=>{let a=document.createElement('article');a.innerHTML=`<svg viewBox="0 0 120 90"><path d="M15 30 L78 15 L108 32 L45 48 Z" fill="${colors[i%colors.length]}"/><path d="M15 30 L45 48 V78 L15 59 Z" fill="#443653"/><path d="M45 48 L108 32 V62 L45 78 Z" fill="${colors[i%colors.length]}" stroke="#eee"/><path d="M67 43 V73 M91 37 V67" stroke="#30263d" stroke-width="6"/><text x="70" y="60" font-size="23" text-anchor="middle">${symbols[i]}</text></svg><b>${n}</b><button>Смотреть</button>`;a.querySelector('button').onclick=()=>{chosen=i;document.getElementById("caseModal").showModal();el('selected').textContent=n;el('odds').innerHTML=skins.map((s,j)=>`<div style="color:${colors[j]}">◆ ${s} — ${odds[j]}%</div>`).join('');el('open').disabled=false;el('roll').textContent='Готово к открытию';};if(i%6===0){let h=document.createElement("h2");h.style.gridColumn="1/-1";h.textContent=["Бюджетные","Стихии","Легенды","Специальные","Элитные"][i/6];el("cases").append(h)}el("cases").append(a)});async function inventory(){let r=await fetch('/api/inventory',{headers});if(r.ok){let a=await r.json();
 el('inv').innerHTML='';
 const rarity={Sand:'#aaa',Forest:'#65c466',Ice:'#38bdf8',Neon:'#a855f7',Inferno:'#ff4545',Gold:'#ffcf32'};
 a.slice().reverse().forEach(item=>{
