@@ -1,5 +1,28 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#101014;color:#fff;font:15px system-ui;padding:16px 12px 90px}h1{font-size:25px;color:#ff4555;margin:0}header{display:flex;align-items:center;justify-content:space-between}small,p{color:#aaa}.coin{border-radius:50%;background:#ffce36;color:#171717;padding:12px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,#28232b,#17171c);border:1px solid #42343d;border-radius:15px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.card b{flex:1}svg{width:100%;height:90px}button{border:0;background:#c91e35;color:white;border-radius:10px;padding:12px;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.card button{width:100%}nav{position:fixed;bottom:0;left:0;right:0;background:#1c1c23;padding:10px;display:flex;gap:8px}nav button{flex:1;background:#303039;font-size:13px}nav button.active{background:#b91d31}dialog{background:#19191f;color:white;border:1px solid #73303a;border-radius:18px;width:95%;max-width:520px;padding:14px;max-height:90vh}dialog::backdrop{background:#000b}#window{overflow:hidden;position:relative;border:1px solid #666;border-radius:10px;margin:14px 0}#window:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:#ffcf32;z-index:1}#track{display:flex;gap:6px;width:max-content;will-change:transform}.tile{width:116px;flex:none;background:#25252e;border-bottom:3px solid var(--c);padding:6px;text-align:center;font-size:11px}.tile svg{height:65px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}#result{color:#ffce36;text-align:center;font-weight:bold;min-height:24px}.filters{display:flex;overflow:auto;gap:6px;margin:12px 0}.filters button{white-space:nowrap;background:#303039}.filters .active{background:#b91d31}h2{font-size:20px}.skin{border-bottom:3px solid var(--c)}.skin small{color:var(--c)}
+
+svg{
+filter:drop-shadow(0 3px 5px #0009);
+}
+dialog svg{
+filter:drop-shadow(0 0 8px #ffffff30);
+}
+dialog button{
+background:linear-gradient(135deg,#ff263f,#a90020);
+}
+dialog{
+box-shadow:0 0 35px #ff002022;
+}
+#soundToggle{
+position:fixed;
+top:12px;
+right:65px;
+width:42px;
+height:42px;
+border-radius:12px;
+background:#29292f;
+z-index:90;
+}
 </style><header><h1>STAND<span style="color:white">LUCK</span></h1><span class="coin">SL</span></header><p>Бесплатный симулятор · предметы без реальной стоимости</p><main id="main"></main><nav id="nav"><button onclick="page('cases')">Кейсы</button><button onclick="page('inventory')">Инвентарь</button><button onclick="page('profile')">Профиль</button></nav><dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close">✕</button></div><div id="window"><div id="track"></div></div><div id="result"></div><button id="open" style="width:100%">Открыть бесплатно</button><h3>Содержимое и шансы</h3><div id="odds" class="grid"></div></dialog><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let catalog=[],all={},busy=false,chosen=0,filter=-1,current='cases';const groups=['Бюджетные','Стихии','Легенды','Специальные','Элитные'];const headers={'X-Telegram-Data':tg?.initData||'','Content-Type':'application/json'};async function api(url,body){const r=await fetch(url,{headers,...(body?{method:'POST',body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка');return d}
 function weapon(x){const c=x.color||'#aaa';const shapes={AKR:'M8 34H36L45 24H98L108 30H153V37H99L87 48L93 65H77L65 45H53L48 59H37L40 40H8Z',M4:'M8 28H40V23H98V29H151V35H99L90 44V60H75L72 43H56L51 56H40V38H8Z',AWM:'M7 35H42L49 26H100V31H155V36H99L83 44L78 55H63L65 42H49L40 48H7Z M55 17H91V24H55Z','Desert Eagle':'M42 22H123V38H82L75 62H54L59 39H42Z',MP5:'M15 30H45V23H104V30H135V36H98L90 59H76L76 40H56L50 55H39L43 38H15Z',P90:'M22 24H108L123 32H143V39H110L97 56H45L22 42Z',Knife:'M12 39H52L65 30L150 18L123 42L65 49H12Z',Gloves:'M39 61L26 39L32 29L42 40L40 15L49 12L55 31L58 10L67 12L70 34L76 17L84 21L81 49L70 64Z M100 61L89 40L95 30L104 41L102 17L111 13L117 32L120 11L129 14L132 36L139 20L147 24L143 50L132 64Z'};return `<svg viewBox="0 0 160 80"><path d="${shapes[x.kind]||shapes.AKR}" fill="${c}" stroke="#ffffff90" stroke-width="1.5"/><path d="M48 34H95" stroke="#ffffff70" stroke-width="2"/></svg>`}
@@ -8,4 +31,35 @@ function skin(x,odds=false){return `<div class="card skin" style="--c:${x.color}
 function tile(x){return `<div class="tile" style="--c:${x.color}">${weapon(x)}${x.name}</div>`}function show(i){if(busy)return;chosen=i;let c=catalog[i];$('title').textContent=c.name;$('odds').innerHTML=c.items.map(x=>skin(x,true)).join('');$('result').textContent='';$('track').style.transition='none';$('track').style.transform='none';$('track').innerHTML=c.items.map(tile).join('');$('modal').showModal()}
 $('close').onclick=()=>{if(!busy)$('modal').close()};$('modal').addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('open').onclick=async()=>{if(busy)return;busy=true;$('open').disabled=$('close').disabled=true;$('result').textContent='';try{const d=await api('/api/open',{case:chosen}),items=catalog[chosen].items,win=all[d.item];if(!win)throw Error('Обнови сервер');let seq=Array.from({length:36},()=>items[Math.floor(Math.random()*items.length)]);seq[30]=win;let t=$('track');t.style.transition='none';t.style.transform='translateX(0px)';t.innerHTML=seq.map(tile).join('');t.getBoundingClientRect();let target=t.children[30].offsetLeft+t.children[30].offsetWidth/2-$('window').clientWidth/2;t.style.transition='transform 3.2s cubic-bezier(.12,.65,.12,1)';t.style.transform=`translateX(${-target}px)`;await new Promise(r=>setTimeout(r,3300));$('result').textContent='Получено: '+win.name}catch(e){$('result').textContent=e.message}finally{busy=false;$('open').disabled=$('close').disabled=false}};
 async function page(p){current=p;[...$('nav').children].forEach((b,i)=>b.classList.toggle('active',['cases','inventory','profile'][i]===p));window.scrollTo(0,0);if(p==='cases'){cases();return}let main=$('main');main.innerHTML='<h2>'+ (p==='profile'?'Профиль':'Инвентарь')+'</h2>';try{let a=await api('/api/inventory');if(current!==p)return;if(p==='profile'){let card=document.createElement('div');card.className='card';card.textContent=(tg?.initDataUnsafe?.user?.first_name||'Игрок')+' · Предметов: '+a.length+' · StandLuck 4.0';main.append(card)}else{let grid=document.createElement('div');grid.className='grid';a.slice().reverse().forEach(n=>{if(all[n])grid.insertAdjacentHTML('beforeend',skin(all[n]));else{let el=document.createElement('div');el.className='card';el.textContent=n+' · Старый предмет';grid.append(el)}});main.append(grid);if(!a.length)main.append('Пока пусто')}}catch(e){if(current===p)main.append(e.message)}}
-(async()=>{try{catalog=await api('/api/catalog');catalog.forEach(c=>c.items.forEach(x=>all[x.name]=x));page('cases')}catch(e){$('main').textContent=e.message}})();</script></html>
+(async()=>{try{catalog=await api('/api/catalog');catalog.forEach(c=>c.items.forEach(x=>all[x.name]=x));page('cases')}catch(e){$('main').textContent=e.message}})();</script>
+<button id="soundToggle">🔊</button>
+<script>
+let soundEnabled=localStorage.getItem('sound')!=='off';
+let audio;
+const soundButton=document.getElementById('soundToggle');
+function updateSound(){
+soundButton.textContent=soundEnabled?'🔊':'🔇';
+}
+updateSound();
+soundButton.onclick=()=>{
+soundEnabled=!soundEnabled;
+localStorage.setItem('sound',soundEnabled?'on':'off');
+updateSound();
+};
+document.addEventListener('click',()=>{
+if(!soundEnabled)return;
+try{
+audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+audio.resume();
+const o=audio.createOscillator();
+const g=audio.createGain();
+o.connect(g);
+g.connect(audio.destination);
+o.frequency.value=440;
+g.gain.setValueAtTime(0.025,audio.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.08);
+o.start();
+o.stop(audio.currentTime+0.08);
+}catch(e){}
+});
+</script></html>
