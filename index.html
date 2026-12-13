@@ -61,13 +61,33 @@ background:linear-gradient(135deg,#ff3045,#b00020);
 padding:16px;
 font-size:17px;
 }
+
+.itemArt{
+font-size:52px;
+margin-bottom:12px;
+filter:drop-shadow(0 0 15px currentColor);
+}
+.skinCard{
+background:radial-gradient(ellipse at center,#34343c,#19191e);
+padding:18px 8px;
+}
+h1{font-size:26px}
+h2{font-size:21px}
+article{padding:10px}
+article svg{height:95px}
+nav button{border:1px solid #38383e}
+nav button:active{background:#c91430}
+.playerCard{
+background:linear-gradient(145deg,#302127,#19191e);
+border:1px solid #663039;
+}
 </style><h1>STANDLUCK <span class="coin">SL</span></h1><small>Бесплатный симулятор · предметы не имеют реальной стоимости</small><section id="casePage"><h2>Кейсы</h2><div id="cases"></div><dialog id="caseModal"><button onclick="document.getElementById('caseModal').close()">✕ Закрыть</button><h2 id="selected">Содержимое кейса</h2><div id="odds"></div><div id="roll">Выбери кейс</div><h3 id="result"></h3><button id="open" disabled>Открыть бесплатно</button></dialog></section>
 <section id="inventoryPage" hidden>
 <h2>Инвентарь</h2><div id="inv"></div>
 </section>
 <section id="profilePage" hidden>
 <h2>Профиль</h2><div class="playerCard"><div class="avatar">SL</div><div id="player"></div><p id="stats">Предметов: 0</p></div>
-<p>StandLuck 2.4</p>
+<p>StandLuck 3.0</p>
 <p>Бесплатный симулятор</p>
 </section>
 <nav>
@@ -85,7 +105,15 @@ let card=document.createElement('div');
 card.className='skinCard';
 card.style.borderColor=rarity[item]||'#555';
 card.style.color=rarity[item]||'#fff';
-card.textContent='◆ '+item;
+
+const art={Sand:'🏜️',Forest:'🌿',Ice:'❄️',Neon:'⚡',Inferno:'🔥',Gold:'💎'};
+let pic=document.createElement('div');
+pic.className='itemArt';
+pic.textContent=art[item]||'◆';
+let name=document.createElement('div');
+name.textContent=item;
+card.append(pic,name);
+
 el('inv').append(card);
 });
 if(!a.length)el('inv').textContent='Инвентарь пуст';
